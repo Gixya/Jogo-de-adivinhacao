@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Jogo de Adivinhação</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      text-align: center;
+      padding: 40px 0 20px 0;
+      margin: 0;
+    }
+    h1 {
+      color: #333;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 400px;
+      margin: 40px auto; 
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    input[type="number"] {
+      padding: 10px;
+      width: 120px;
+      margin: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    button {
+      padding: 10px 18px;
+      border: none;
+      background:#ac0d6f;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 5px;
+    }
+    button:hover {
+      background: #b83887;
+    }
+    #mensagem {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    #historico {
+      margin-top: 10px;
+      color: #444;
+      font-style: italic;
+    }
+    #btnReiniciar {
+      display: none;
+      background: #ac0d6f;
+    }
+    #btnReiniciar:hover {
+      background: #b83887;
+    }
+    .palpite-item {
+      display: inline-block;
+      margin: 0 5px;
+      padding: 5px 8px;
+      background: #eee;
+      border-radius: 5px;
+    }
+    footer {
+      position: fixed; 
+      bottom: 0;
+      width: 100%;
+      text-align: center;
+      padding: 10px 0;
+      background:  #8b0859ea;
+      color: #fff;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎮 Jogo de Adivinhação</h1>
+    <p>Estou pensando em um número entre 1 e 100. Tente adivinhar!</p>
+    
+    <input type="number" id="palpite" placeholder="Digite um número" min="1" max="100">
+    <button onclick="verificarPalpite()">Chutar</button>
+    <button id="btnReiniciar" onclick="reiniciarJogo()">Jogar Novamente</button>
+    
+    <p id="mensagem"></p>
+    <div id="historico"><strong>Seus palpites:</strong>
+      <div id="listaPalpites"></div>
+    </div>
+  </div>
+
+  <script>
+    let numeroSecreto = Math.floor(Math.random() * 100) + 1;
+    let palpites = [];
+
+    function verificarPalpite() {
+      let campo = document.getElementById("palpite");
+      let palpite = parseInt(campo.value);
+
+      if (isNaN(palpite)) {
+        document.getElementById("mensagem").textContent = "⚠️ Digite um número válido!";
+        return;
+      }
+
+      if (palpite < 1 || palpite > 100) {
+        document.getElementById("mensagem").textContent = "⚠️ O número deve estar entre 1 e 100!";
+        return;
+      }
+
+      palpites.push(palpite);
+
+      let lista = document.getElementById("listaPalpites");
+      lista.innerHTML = "";
+      for (let p of palpites) {
+        let item = document.createElement("span");
+        item.textContent = p;
+        item.className = "palpite-item";
+        lista.appendChild(item);
+      }
+
+      if (palpite === numeroSecreto) {
+        document.getElementById("mensagem").textContent = "🎉 Acertou! O número era " + numeroSecreto;
+        campo.disabled = true;
+        document.getElementById("btnReiniciar").style.display = "inline-block";
+      } else if (palpite > numeroSecreto) {
+        document.getElementById("mensagem").textContent = "⬆️ Muito alto! Tente novamente.";
+      } else {
+        document.getElementById("mensagem").textContent = "⬇️ Muito baixo! Tente novamente.";
+      }
+
+      campo.value = "";
+      campo.focus();
+    }
+
+    function reiniciarJogo() {
+      numeroSecreto = Math.floor(Math.random() * 100) + 1;
+      palpites = [];
+      document.getElementById("mensagem").textContent = "";
+      document.getElementById("listaPalpites").innerHTML = "";
+      document.getElementById("palpite").disabled = false;
+      document.getElementById("palpite").value = "";
+      document.getElementById("btnReiniciar").style.display = "none";
+      document.getElementById("palpite").focus();
+    }
+  </script>
+
+  <footer>
+    Desenvolvido por: Giovanna Ferreira Gonçalves
+  </footer>
+</body>
+</html>
